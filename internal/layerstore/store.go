@@ -40,9 +40,7 @@ func (s *Store) Push(layer Layer) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if _, dup := s.byID[layer.ID]; dup {
-		idx := s.byID[layer.ID]
-		s.stack[idx] = layer
-		return nil
+		return ErrDuplicate
 	}
 	if len(s.stack) >= s.max {
 		return ErrFull

@@ -16,7 +16,7 @@ func (m *Merger) PushLayer(ctx context.Context, layer Layer) error {
 	}
 	for _, existing := range layersFromStore(m.store.List()) {
 		if existing.ID == layer.ID {
-			return nil
+			return ErrDuplicateLayer
 		}
 	}
 	if err := validate.Layer(validate.LayerInput{ID: layer.ID, Values: layer.Values}); err != nil {
